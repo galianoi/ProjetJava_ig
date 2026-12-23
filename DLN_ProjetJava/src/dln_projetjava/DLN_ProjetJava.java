@@ -19,27 +19,34 @@ public class DLN_ProjetJava {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         Random tirage = new Random();
-        
-        int nbrtire = tirage.nextInt(100)+1;    //tirage d'un nombre entre 1 et 100
-        int nbrut = 1000;   //predéfinis un nombre pas dans l'intervalle pour commencé à comparer
-        int essais = 0; //ajout d'un compteur d'essais
-        
-        System.out.println("J'ai choisi un nombre entre 1 et 100, essaye de deviner.");
-        while(nbrut != nbrtire){    //repete jusqu'à que l'utilisateur trouve le nombre
+        String rep = "oui";
+        while(rep.equals("oui")){ //tant que le joueur dit qu'il veut rejouer on rejoue
             
-            System.out.println("Entre un nombre :");
-            nbrut = sc.nextInt();   //demande a l'utilisateur de saisir un nombre
-            essais++;
+            int nbrtire = tirage.nextInt(100)+1;    //tirage d'un nombre entre 1 et 100
+            int nbrut = 1000;   //predéfinis un nombre pas dans l'intervalle pour commencé à comparer
+            int essais = 0; //ajout d'un compteur d'essais
+        
+            System.out.println("J'ai choisi un nombre entre 1 et 100, essaye de deviner.");
+            while(nbrut != nbrtire){    //repete jusqu'à que l'utilisateur trouve le nombre
             
-            if(nbrut < nbrtire){   //si ce nombre est plus grand que celui tiré au hasard : indice
-                System.out.println("Plus grand!");
+                System.out.println("Entre un nombre :");
+                nbrut = sc.nextInt();   //demande a l'utilisateur de saisir un nombre
+                essais++;
+            
+                if(nbrut < nbrtire){   //si ce nombre est plus grand que celui tiré au hasard : indice
+                    System.out.println("Plus grand!");
+                }
+                else if(nbrut > nbrtire){   //idem pour plus petit : indice
+                    System.out.println("Plus petit!");
+                }
+                else{   //l'utilisateur trouve le nombre
+                    System.out.println("Exact, bien joue! Tu as trouve en "+ essais + " essais");
+                }
+                
             }
-            else if(nbrut > nbrtire){   //idem pour plus petit : indice
-                System.out.println("Plus petit!");
-            }
-            else{   //l'utilisateur trouve le nombre
-                System.out.println("Exact, bien joue! Tu as trouve en "+ essais + "essais");
-            }
+            
+            System.out.println("Veux-tu rejouer ? oui ou non.");    //demande si le joueur veut rejouer
+            rep = sc.next();
         }
         
     }
