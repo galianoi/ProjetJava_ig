@@ -21,17 +21,23 @@ public class DLN_ProjetJava {
         Random tirage = new Random();
         
         int nbrtire = tirage.nextInt(100)+1;    //tirage d'un nombre entre 1 et 100
+        int nbrut = 1000;   //predéfinis un nombre pas dans l'intervalle pour commencé à comparer
         
         System.out.println("J'ai choisi un nombre entre 1 et 100, essaye de deviner.");
-        System.out.println("Entre un nombre :");
-        int nbrut = sc.nextInt();   //demande a l'utilisateur de saisir un nombre
+        while(nbrut != nbrtire){    //repete jusqu'à que l'utilisateur trouve le nombre
+            
+            System.out.println("Entre un nombre :");
+            nbrut = sc.nextInt();   //demande a l'utilisateur de saisir un nombre
         
-        if(nbrut == nbrtire){   //si ce nombre et le meme que celui tiré au hasard : gagné
-            System.out.println("Tu as trouvé le bon nombre. Bien joue!");
-        }
-        else{
-            System.out.println("Mauvais nombre. Bien essaye!");
-            System.out.println("Le nombre etait : "+ nbrtire);
+            if(nbrut < nbrtire){   //si ce nombre est plus grand que celui tiré au hasard : indice
+                System.out.println("Plus grand!");
+            }
+            else if(nbrut > nbrtire){   //idem pour plus petit : indice
+                System.out.println("Plus petit!");
+            }
+            else{   //l'utilisateur trouve le nombre
+                System.out.println("Exact, bien joue!");
+            }
         }
         
     }
